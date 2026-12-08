@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Basic Grammar App</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dbeafe, #f5d0fe, #ede9fe);
+            color: #2f3150;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(79, 70, 229, 0.18);
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #6366f1;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #4f46e5;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #73758c;
+            font-size: 16px;
+        }
+
+        /* =========================
+           LEVEL SECTION
+        ========================= */
+
+        .welcome {
+            text-align: center;
+            background: linear-gradient(135deg, #eef2ff, #faf5ff);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: #4338ca;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .level-card {
+            border: none;
+            min-height: 240px;
+            border-radius: 25px;
+            padding: 25px 15px;
+            color: white;
+            cursor: pointer;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            transition: 0.3s;
+        }
+
+        .level-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(80, 70, 150, 0.25);
+        }
+
+        .easy {
+            background: linear-gradient(145deg, #34d399, #059669);
+        }
+
+        .medium {
+            background: linear-gradient(145deg, #60a5fa, #4f46e5);
+        }
+
+        .hard {
+            background: linear-gradient(145deg, #fb7185, #e11d48);
+        }
+
+        .level-icon {
+            font-size: 45px;
+        }
+
+        .level-name {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .level-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .question-count {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 8px 13px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           TIPS
+        ========================= */
+
+        .tips {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 20px;
+        }
+
+        .tips h3 {
+            color: #c2410c;
+            margin-bottom: 10px;
+        }
+
+        .tips p {
+            font-size: 14px;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           TOP BUTTON
+        ========================= */
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .back-button {
+            border: none;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: #e2e8f0;
+        }
+
+        .level-label {
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           LESSON
+        ========================= */
+
+        .lesson-card {
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
+            border: 1px solid #e0e7ff;
+            border-radius: 25px;
+            padding: 30px;
+        }
+
+        .lesson-icon {
+            font-size: 50px;
+            text-align: center;
+        }
+
+        .lesson-card h2 {
+            text-align: center;
+            color: #4338ca;
+            margin: 10px 0;
+        }
+
+        .lesson-intro {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .lesson-box,
+        .example-box,
+        .tip-box {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .lesson-box h3,
+        .example-box h3,
+        .tip-box h3 {
+            margin-bottom: 12px;
+        }
+
+        .lesson-box h3 {
+            color: #4f46e5;
+        }
+
+        .example-box {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .example-box h3 {
+            color: #15803d;
+        }
+
+        .tip-box {
+            background: #fff7ed;
+            border-color: #fed7aa;
+        }
+
+        .tip-box h3 {
+            color: #c2410c;
+        }
+
+        .lesson-box p,
+        .example-box p,
+        .tip-box p {
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .formula {
+            background: #eef2ff;
+            border-left: 5px solid #6366f1;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .start-button {
+            width: 100%;
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .start-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           PROGRESS
+        ========================= */
+
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 10%;
+            background: linear-gradient(90deg, #6366f1, #c084fc);
+            transition: 0.3s;
+        }
+
+        /* =========================
+           QUESTION
+        ========================= */
+
+        .question-card {
+            background: linear-gradient(135deg, #eef2ff, #faf5ff);
+            border: 1px solid #e0e7ff;
+            border-radius: 22px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .question-card p {
+            color: #3730a3;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* =========================
+           ANSWERS
+        ========================= */
+
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .answer-button {
+            background: white;
+            border: 2px solid #c7d2fe;
+            color: #4f46e5;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .answer-button:hover:not(:disabled) {
+            background: #eef2ff;
+            transform: translateY(-3px);
+        }
+
+        .answer-button.correct {
+            background: #dcfce7;
+            border-color: #4ade80;
+            color: #166534;
+        }
+
+        .answer-button.wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        #result {
+            min-height: 30px;
+            margin: 18px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .correct-text {
+            color: #15803d;
+        }
+
+        .wrong-text {
+            color: #dc2626;
+        }
+
+        #nextButton {
+            display: block;
+            margin: auto;
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* =========================
+           FINISH
+        ========================= */
+
+        .finish-box {
+            text-align: center;
+            background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+            border-radius: 25px;
+            padding: 30px;
+        }
+
+        .finish-icon {
+            font-size: 60px;
+        }
+
+        .finish-box h2 {
+            color: #4f46e5;
+            margin: 10px 0;
+        }
+
+        .final-score {
+            font-size: 19px;
+            font-weight: bold;
+            color: #475569;
+            margin: 15px 0 25px;
+        }
+
+        .restart-button {
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+
+        .info-section {
+            margin-top: 25px;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+        }
+        .info-section h3 { color: #4338ca; margin-bottom: 12px; }
+        .info-section p, .info-section li {
+            color: #64748b; font-size: 14px; line-height: 1.7;
+        }
+        .info-section ol { padding-left: 22px; }
+        .info-section li { margin: 7px 0; }
+        .developer-list { display: grid; gap: 10px; }
+        .developer-item {
+            background: white; border: 1px solid #e0e7ff;
+            border-radius: 12px; padding: 12px 15px;
+            color: #475569; line-height: 1.6;
+        }
+        .site-footer {
+            margin-top: 25px; padding-top: 18px;
+            border-top: 1px solid #e5e7eb; text-align: center;
+            color: #94a3b8; font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 22px 16px;
+                border-radius: 22px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .level-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .level-card {
+                min-height: 190px;
+            }
+
+            .answers {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .question-card p {
+                font-size: 20px;
+            }
+
+            .lesson-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="hero">
+
+        <div class="badge">
+            📚 ENGLISH PRACTICE
+        </div>
+
+        <h1>
+            Basic Grammar
+        </h1>
+
+        <p>
+            Learn English Grammar Easily & Practice at Your Own Level
+        </p>
+
+    </header>
+
+
+    <!-- =========================
+         LEVEL SECTION
+    ========================== -->
+
+    <section id="levelSection">
+
+        <div class="welcome">
+
+            <h2>
+                🎯 Choose Your Level
+            </h2>
+
+            <p>
+                Read the material first, then test your understanding
+                with 10 questions.
+            </p>
+
+        </div>
+
+
+        <div class="level-grid">
+
+            <!-- EASY -->
+
+            <button
+                class="level-card easy"
+                onclick="openLesson('easy')">
+
+                <span class="level-icon">
+                    🌱
+                </span>
+
+                <span class="level-name">
+                    Easy
+                </span>
+
+                <span class="level-desc">
+                    Basic Grammar<br>
+                    To Be & Simple Sentences
+                </span>
+
+                <span class="question-count">
+                    📖 Learn + 10 Questions
+                </span>
+
+            </button>
+
+
+            <!-- MEDIUM -->
+
+            <button
+                class="level-card medium"
+                onclick="openLesson('medium')">
+
+                <span class="level-icon">
+                    📘
+                </span>
+
+                <span class="level-name">
+                    Medium
+                </span>
+
+                <span class="level-desc">
+                    Simple Present<br>
+                    Daily Routines & Habits
+                </span>
+
+                <span class="question-count">
+                    📖 Learn + 10 Questions
+                </span>
+
+            </button>
+
+
+            <!-- HARD -->
+
+            <button
+                class="level-card hard"
+                onclick="openLesson('hard')">
+
+                <span class="level-icon">
+                    🔥
+                </span>
+
+                <span class="level-name">
+                    Hard
+                </span>
+
+                <span class="level-desc">
+                    Mixed Grammar<br>
+                    Do / Does & Sentence Patterns
+                </span>
+
+                <span class="question-count">
+                    📖 Learn + 10 Questions
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- TIPS -->
+
+        <div class="tips">
+
+            <h3>
+                💡 How to Choose?
+            </h3>
+
+            <p>
+                <b>🌱 Easy:</b>
+                Choose this if you are still learning basic grammar.
+            </p>
+
+            <p>
+                <b>📘 Medium:</b>
+                Choose this if you already understand basic sentences.
+            </p>
+
+            <p>
+                <b>🔥 Hard:</b>
+                Choose this if you want a bigger challenge.
+            </p>
+
+        </div>
+
+        <section class="info-section" id="howToUse">
+            <h3>📖 How to Use This Application</h3>
+            <ol>
+                <li>Open the Basic Grammar application.</li>
+                <li>Choose one learning level: Easy, Medium, or Hard.</li>
+                <li>Read the grammar material carefully.</li>
+                <li>Click <b>“I've Read It — Start 10 Questions”</b> to begin the quiz.</li>
+                <li>Choose the correct answer for each question.</li>
+                <li>Read the feedback to check whether your answer is correct or incorrect.</li>
+                <li>Click <b>“Next Question”</b> to continue.</li>
+                <li>After answering all 10 questions, check your final score.</li>
+                <li>Click <b>“Choose Another Level”</b> to practice a different level.</li>
+            </ol>
+        </section>
+
+        <section class="info-section" id="applicationLink">
+            <h3>🔗 Application Link</h3>
+            <p>This application can be accessed through a public website link after it is published using a hosting service.</p>
+            <p><b>Public application link:</b> To be added after publishing.</p>
+        </section>
+
+        <section class="info-section" id="developers">
+            <h3>👩‍💻 Application Developed By</h3>
+            <div class="developer-list">
+                <div class="developer-item"><b>1. Debora Cindy Miracle</b><br>NIM: 2253121054</div>
+                <div class="developer-item"><b>2. Nabila Sahara Pulungan</b><br>NIM: 2253121058</div>
+            </div>
+        </section>
+
+        <footer class="site-footer">Basic Grammar App · Basic Coding</footer>
+
+    </section>
+
+
+
+    <!-- =========================
+         LESSON SECTION
+    ========================== -->
+
+    <section
+        id="lessonSection"
+        style="display: none;">
+
+        <div class="top-bar">
+
+            <button
+                class="back-button"
+                onclick="backToLevels()">
+
+                ← Choose Level
+
+            </button>
+
+            <div
+                class="level-label"
+                id="lessonLevel">
+            </div>
+
+        </div>
+
+
+        <div class="lesson-card">
+
+            <div
+                class="lesson-icon"
+                id="lessonIcon">
+            </div>
+
+            <h2 id="lessonTitle">
+            </h2>
+
+            <p
+                class="lesson-intro"
+                id="lessonIntro">
+            </p>
+
+
+            <!-- MATERIAL -->
+
+            <div class="lesson-box">
+
+                <h3>
+                    📌 What You Need to Know
+                </h3>
+
+                <div id="lessonContent">
+                </div>
+
+            </div>
+
+
+            <!-- EXAMPLES -->
+
+            <div class="example-box">
+
+                <h3>
+                    ✨ Examples
+                </h3>
+
+                <div id="lessonExamples">
+                </div>
+
+            </div>
+
+
+            <!-- TIP -->
+
+            <div class="tip-box">
+
+                <h3>
+                    🧠 Quick Tip
+                </h3>
+
+                <p id="lessonTip">
+                </p>
+
+            </div>
+
+
+            <!-- START -->
+
+            <button
+                class="start-button"
+                onclick="startQuizFromLesson()">
+
+                I've Read It — Start 10 Questions →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         QUIZ SECTION
+    ========================== -->
+
+    <section
+        id="quizSection"
+        style="display: none;">
+
+
+        <!-- TOP -->
+
+        <div class="top-bar">
+
+            <button
+                class="back-button"
+                onclick="backToLevels()">
+
+                ← Choose Level
+
+            </button>
+
+            <div
+                class="level-label"
+                id="levelLabel">
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-section">
+
+            <div class="progress-info">
+
+                <span>
+                    Question
+                    <span id="questionNumber">
+                        1
+                    </span>
+                    /10
+                </span>
+
+                <span>
+                    Score:
+                    <span id="score">
+                        0
+                    </span>
+                </span>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div class="question-card">
+
+            <p id="question">
+            </p>
+
+        </div>
+
+
+        <!-- ANSWERS -->
+
+        <div
+            class="answers"
+            id="answers">
+        </div>
+
+
+        <!-- RESULT -->
+
+        <p id="result">
+        </p>
+
+
+        <!-- NEXT -->
+
+        <button
+            id="nextButton"
+            style="display: none;"
+            onclick="nextQuestion()">
+
+            Next Question →
+
+        </button>
+
+
+        <!-- FINISH -->
+
+        <div
+            class="finish-box"
+            id="finishBox"
+            style="display: none;">
+
+            <div class="finish-icon">
+                🎉
+            </div>
+
+            <h2>
+                Quiz Finished!
+            </h2>
+
+            <p
+                class="final-score"
+                id="finalScore">
+            </p>
+
+            <button
+                class="restart-button"
+                onclick="backToLevels()">
+
+                Choose Another Level
+
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+let score = 0;
+let currentQuestion = 0;
+let currentLevel = "";
+let answered = false;
+
+
+
+/* =====================================================
+   QUESTIONS
+===================================================== */
+
+const quizData = {
+
+    /* =========================
+       EASY
+    ========================== */
+
+    easy: [
+
+        {
+            question: "I ___ a student.",
+            answer: "am",
+            options: ["am", "is", "are"]
+        },
+
+        {
+            question: "She ___ my sister.",
+            answer: "is",
+            options: ["am", "is", "are"]
+        },
+
+        {
+            question: "They ___ happy.",
+            answer: "are",
+            options: ["am", "is", "are"]
+        },
+
+        {
+            question: "He ___ a teacher.",
+            answer: "is",
+            options: ["am", "is", "are"]
+        },
+
+        {
+            question: "We ___ friends.",
+            answer: "are",
+            options: ["is", "are", "am"]
+        },
+
+        {
+            question: "You ___ very kind.",
+            answer: "are",
+            options: ["am", "is", "are"]
+        },
+
+        {
+            question: "It ___ a beautiful day.",
+            answer: "is",
+            options: ["are", "is", "am"]
+        },
+
+        {
+            question: "My name ___ Nabila.",
+            answer: "is",
+            options: ["am", "are", "is"]
+        },
+
+        {
+            question: "I ___ from Indonesia.",
+            answer: "am",
+            options: ["is", "am", "are"]
+        },
+
+        {
+            question: "The students ___ in the classroom.",
+            answer: "are",
+            options: ["is", "am", "are"]
+        }
+
+    ],
+
+
+
+    /* =========================
+       MEDIUM
+    ========================== */
+
+    medium: [
+
+        {
+            question: "She ___ English every day.",
+            answer: "studies",
+            options: ["study", "studies", "studying"]
+        },
+
+        {
+            question: "They ___ football on Sunday.",
+            answer: "play",
+            options: ["plays", "play", "playing"]
+        },
+
+        {
+            question: "He ___ to school every morning.",
+            answer: "goes",
+            options: ["go", "goes", "going"]
+        },
+
+        {
+            question: "I ___ coffee every morning.",
+            answer: "drink",
+            options: ["drinks", "drink", "drinking"]
+        },
+
+        {
+            question: "We ___ English at university.",
+            answer: "study",
+            options: ["studies", "study", "studying"]
+        },
+
+        {
+            question: "She ___ music.",
+            answer: "likes",
+            options: ["like", "likes", "liking"]
+        },
+
+        {
+            question: "You ___ very fast.",
+            answer: "run",
+            options: ["runs", "run", "running"]
+        },
+
+        {
+            question: "He ___ TV every night.",
+            answer: "watches",
+            options: ["watch", "watches", "watching"]
+        },
+
+        {
+            question: "They ___ English books.",
+            answer: "read",
+            options: ["reads", "read", "reading"]
+        },
+
+        {
+            question: "My brother ___ football every weekend.",
+            answer: "plays",
+            options: ["play", "plays", "playing"]
+        }
+
+    ],
+
+
+
+    /* =========================
+       HARD
+    ========================== */
+
+    hard: [
+
+        {
+            question: "She ___ to the library because she needs a book.",
+            answer: "goes",
+            options: ["go", "goes", "going"]
+        },
+
+        {
+            question: "My friends ___ not like spicy food.",
+            answer: "do",
+            options: ["does", "do", "are"]
+        },
+
+        {
+            question: "He ___ not watch TV in the morning.",
+            answer: "does",
+            options: ["do", "does", "is"]
+        },
+
+        {
+            question: "___ your sister study English every day?",
+            answer: "Does",
+            options: ["Do", "Does", "Is"]
+        },
+
+        {
+            question: "___ they usually arrive on time?",
+            answer: "Do",
+            options: ["Does", "Do", "Are"]
+        },
+
+        {
+            question: "The teacher ___ English very clearly.",
+            answer: "explains",
+            options: ["explain", "explains", "explaining"]
+        },
+
+        {
+            question: "Anna and Lina ___ their homework after class.",
+            answer: "do",
+            options: ["does", "do", "doing"]
+        },
+
+        {
+            question: "My father ___ to work by bus every day.",
+            answer: "goes",
+            options: ["go", "goes", "going"]
+        },
+
+        {
+            question: "Why ___ he always forget his keys?",
+            answer: "does",
+            options: ["do", "does", "is"]
+        },
+
+        {
+            question: "The students ___ usually very active in class.",
+            answer: "are",
+            options: ["is", "are", "am"]
+        }
+
+    ]
+
+};
+
+
+
+/* =====================================================
+   LESSONS
+===================================================== */
+
+const lessons = {
+
+    /* =========================
+       EASY LESSON
+    ========================== */
+
+    easy: {
+
+        name: "Easy — Basic To Be",
+
+        icon: "🌱",
+
+        intro:
+            "Learn how to use am, is, and are in simple English sentences.",
+
+        content: `
+
+            <p>
+                <b>To Be</b> is used to connect the subject
+                with information about the subject.
+            </p>
+
+            <p>
+                <b>Am</b> → used with <b>I</b>.
+            </p>
+
+            <p>
+                <b>Is</b> → used with
+                <b>he, she, it</b> and one person or thing.
+            </p>
+
+            <p>
+                <b>Are</b> → used with
+                <b>you, we, they</b> and more than one person or thing.
+            </p>
+
+            <div class="formula">
+
+                <b>I + am</b><br>
+
+                <b>He / She / It + is</b><br>
+
+                <b>You / We / They + are</b>
+
+            </div>
+
+        `,
+
+        examples: `
+
+            <p>
+                ✅ I <b>am</b> a student.
+            </p>
+
+            <p>
+                ✅ She <b>is</b> happy.
+            </p>
+
+            <p>
+                ✅ They <b>are</b> friends.
+            </p>
+
+            <p>
+                ❌ She <b>are</b> happy.
+            </p>
+
+            <p>
+                ✅ She <b>is</b> happy.
+            </p>
+
+        `,
+
+        tip:
+            "Remember: I = am, one person or thing = is, many people or things = are."
+
+    },
+
+
+
+    /* =========================
+       MEDIUM LESSON
+    ========================== */
+
+    medium: {
+
+        name: "Medium — Simple Present",
+
+        icon: "📘",
+
+        intro:
+            "Learn how to talk about habits, routines, and things that happen regularly.",
+
+        content: `
+
+            <p>
+                The <b>Simple Present</b> is commonly used
+                for habits, routines, and repeated actions.
+            </p>
+
+            <p>
+                With <b>I, you, we, they</b>,
+                use the basic verb.
+            </p>
+
+            <p>
+                With <b>he, she, it</b>,
+                usually add <b>-s</b> or <b>-es</b>.
+            </p>
+
+            <div class="formula">
+
+                <b>I / You / We / They + verb</b><br>
+
+                <b>He / She / It + verb-s / verb-es</b>
+
+            </div>
+
+            <p>
+                Examples:
+                <b>play → plays</b>,
+                <b>watch → watches</b>,
+                <b>study → studies</b>.
+            </p>
+
+        `,
+
+        examples: `
+
+            <p>
+                ✅ I <b>study</b> English every day.
+            </p>
+
+            <p>
+                ✅ They <b>play</b> football on Sunday.
+            </p>
+
+            <p>
+                ✅ She <b>studies</b> English every day.
+            </p>
+
+            <p>
+                ✅ He <b>watches</b> TV every night.
+            </p>
+
+        `,
+
+        tip:
+            "Look at the subject first. If it is he, she, or it, check whether the verb needs -s, -es, or a spelling change."
+
+    },
+
+
+
+    /* =========================
+       HARD LESSON
+    ========================== */
+
+    hard: {
+
+        name: "Hard — Simple Present: Do / Does",
+
+        icon: "🔥",
+
+        intro:
+            "Practice questions, negative sentences, and subject-verb patterns in the Simple Present.",
+
+        content: `
+
+            <p>
+                In Simple Present questions and negative sentences,
+                we often use <b>do</b> or <b>does</b>.
+            </p>
+
+            <p>
+                <b>Do</b> → I, you, we, they.
+            </p>
+
+            <p>
+                <b>Does</b> → he, she, it.
+            </p>
+
+            <div class="formula">
+
+                <b>Do / Does + subject + base verb?</b><br>
+
+                <b>Subject + do / does + not + base verb</b>
+
+            </div>
+
+            <p>
+                Important:
+                after <b>does</b>, use the
+                <b>base verb</b>.
+            </p>
+
+            <p>
+                Example:
+                <b>Does she study?</b>
+                not
+                <b>Does she studies?</b>
+            </p>
+
+        `,
+
+        examples: `
+
+            <p>
+                ✅ <b>Do</b> they study English?
+            </p>
+
+            <p>
+                ✅ <b>Does</b> he study English?
+            </p>
+
+            <p>
+                ✅ They <b>do not</b> like spicy food.
+            </p>
+
+            <p>
+                ✅ He <b>does not</b> watch TV.
+            </p>
+
+            <p>
+                ❌ Does she <b>studies</b> English?
+            </p>
+
+            <p>
+                ✅ Does she <b>study</b> English?
+            </p>
+
+        `,
+
+        tip:
+            "Do = I/you/we/they. Does = he/she/it. After does, return the main verb to its base form."
+
+    }
+
+};
+
+
+
+/* =====================================================
+   OPEN LESSON
+===================================================== */
+
+function openLesson(level) {
+
+    currentLevel = level;
+
+    const lesson = lessons[level];
+
+    document.getElementById("levelSection").style.display = "none";
+
+    document.getElementById("quizSection").style.display = "none";
+
+    document.getElementById("lessonSection").style.display = "block";
+
+
+    document.getElementById("lessonLevel").textContent =
+        lesson.icon + " " + lesson.name;
+
+
+    document.getElementById("lessonIcon").textContent =
+        lesson.icon;
+
+
+    document.getElementById("lessonTitle").textContent =
+        lesson.name;
+
+
+    document.getElementById("lessonIntro").textContent =
+        lesson.intro;
+
+
+    document.getElementById("lessonContent").innerHTML =
+        lesson.content;
+
+
+    document.getElementById("lessonExamples").innerHTML =
+        lesson.examples;
+
+
+    document.getElementById("lessonTip").textContent =
+        lesson.tip;
+
+}
+
+
+
+/* =====================================================
+   START QUIZ FROM LESSON
+===================================================== */
+
+function startQuizFromLesson() {
+
+    startQuiz(currentLevel);
+
+}
+
+
+
+/* =====================================================
+   START QUIZ
+===================================================== */
+
+function startQuiz(level) {
+
+    currentLevel = level;
+
+    score = 0;
+
+    currentQuestion = 0;
+
+    answered = false;
+
+
+    document.getElementById("levelSection").style.display =
+        "none";
+
+    document.getElementById("lessonSection").style.display =
+        "none";
+
+    document.getElementById("quizSection").style.display =
+        "block";
+
+
+    document.getElementById("finishBox").style.display =
+        "none";
+
+
+    document.getElementById("question").style.display =
+        "block";
+
+
+    document.getElementById("answers").style.display =
+        "grid";
+
+
+    document.getElementById("result").style.display =
+        "block";
+
+
+    document.getElementById("score").textContent =
+        "0";
+
+
+    document.getElementById("levelLabel").textContent =
+        lessons[level].icon +
+        " " +
+        lessons[level].name;
+
+
+    loadQuestion();
+
+}
+
+
+
+/* =====================================================
+   LOAD QUESTION
+===================================================== */
+
+function loadQuestion() {
+
+    const question =
+        quizData[currentLevel][currentQuestion];
+
+
+    document.getElementById("question").textContent =
+        question.question;
+
+
+    document.getElementById("questionNumber").textContent =
+        currentQuestion + 1;
+
+
+    document.getElementById("result").textContent =
+        "";
+
+
+    document.getElementById("result").className =
+        "";
+
+
+    document.getElementById("nextButton").style.display =
+        "none";
+
+
+    document.getElementById("progressFill").style.width =
+        ((currentQuestion + 1) /
+        quizData[currentLevel].length * 100) +
+        "%";
+
+
+    const answers =
+        document.getElementById("answers");
+
+
+    answers.innerHTML = "";
+
+
+    question.options.forEach(function(option) {
+
+        const button =
+            document.createElement("button");
+
+
+        button.className =
+            "answer-button";
+
+
+        button.textContent =
+            option;
+
+
+        button.onclick =
+            function() {
+
+                checkAnswer(option);
+
+            };
+
+
+        answers.appendChild(button);
+
+    });
+
+
+    answered = false;
+
+}
+
+
+
+/* =====================================================
+   CHECK ANSWER
+===================================================== */
+
+function checkAnswer(answer) {
+
+    if (answered) {
+
+        return;
+
+    }
+
+
+    const question =
+        quizData[currentLevel][currentQuestion];
+
+
+    const result =
+        document.getElementById("result");
+
+
+    const buttons =
+        document.querySelectorAll(".answer-button");
+
+
+    answered = true;
+
+
+    buttons.forEach(function(button) {
+
+        button.disabled = true;
+
+
+        if (
+            button.textContent ===
+            question.answer
+        ) {
+
+            button.classList.add("correct");
+
+        }
+
+
+        if (
+            button.textContent === answer &&
+            answer !== question.answer
+        ) {
+
+            button.classList.add("wrong");
+
+        }
+
+    });
+
+
+    if (answer === question.answer) {
+
+        result.textContent =
+            "✅ Correct! Great job!";
+
+        result.className =
+            "correct-text";
+
+        score++;
+
+    }
+
+    else {
+
+        result.textContent =
+            "❌ Incorrect. The correct answer is " +
+            question.answer +
+            ".";
+
+        result.className =
+            "wrong-text";
+
+    }
+
+
+    document.getElementById("score").textContent =
+        score;
+
+
+    document.getElementById("nextButton").style.display =
+        "block";
+
+}
+
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (
+        currentQuestion <
+        quizData[currentLevel].length
+    ) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SHOW FINAL RESULT
+===================================================== */
+
+function showResult() {
+
+    document.getElementById("question").style.display =
+        "none";
+
+
+    document.getElementById("answers").style.display =
+        "none";
+
+
+    document.getElementById("result").style.display =
+        "none";
+
+
+    document.getElementById("nextButton").style.display =
+        "none";
+
+
+    document.getElementById("finishBox").style.display =
+        "block";
+
+
+    document.getElementById("progressFill").style.width =
+        "100%";
+
+
+    let message = "";
+
+
+    if (score >= 9) {
+
+        message =
+            "Excellent! 🌟";
+
+    }
+
+    else if (score >= 7) {
+
+        message =
+            "Good job! Keep practicing! 👍";
+
+    }
+
+    else if (score >= 5) {
+
+        message =
+            "Nice try! Practice a little more! 💪";
+
+    }
+
+    else {
+
+        message =
+            "Keep learning! You can do better! 📚";
+
+    }
+
+
+    document.getElementById("finalScore").textContent =
+        "Your score: " +
+        score +
+        "/10 — " +
+        message;
+
+}
+
+
+
+/* =====================================================
+   BACK TO LEVELS
+===================================================== */
+
+function backToLevels() {
+
+    document.getElementById("lessonSection").style.display =
+        "none";
+
+
+    document.getElementById("quizSection").style.display =
+        "none";
+
+
+    document.getElementById("levelSection").style.display =
+        "block";
+
+}
+
+</script>
+
+</body>
+</html>
